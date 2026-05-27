@@ -1409,7 +1409,14 @@
   }
   .report-book:hover::before { background-position: 240% 0; }
 
-  .value-points { display: flex; flex-direction: column; gap: 24px; }
+  .value-points {
+    max-width: 1200px;
+    margin: 56px auto 0;
+    padding: 0 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
   .value-title {
     font-family: 'Serrif', Georgia, serif;
     font-weight: 400;
@@ -1418,22 +1425,30 @@
     letter-spacing: -0.02em;
     color: #002910;
   }
-  .value-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0; }
-  .value-list li {
+  .value-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
     display: grid;
-    grid-template-columns: 48px 1fr;
-    gap: 20px;
-    padding: 24px 0;
-    border-top: 1px solid #d4e8da;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
   }
-  .value-list li:last-child { border-bottom: 1px solid #d4e8da; }
+  .value-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 32px 28px;
+    background: #eef9f3;
+    border: 1px solid #d4e8da;
+  }
   .value-num {
     font-family: 'Serrif', Georgia, serif;
-    font-size: 40px;
+    font-size: 48px;
     font-weight: 400;
     line-height: 1;
     color: #057a28;
     letter-spacing: -0.02em;
+    margin-bottom: 8px;
   }
   .value-list strong {
     display: block;
@@ -1492,7 +1507,13 @@
   }
 
   .lead-form { display: flex; flex-direction: column; gap: 14px; }
-  .form-card .value-points { margin-top: 32px; }
+  .form-intro {
+    font-family: 'Saans', 'Inter', 'Helvetica Neue', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #01200d;
+    margin: 0 0 4px;
+  }
   .form-field { display: flex; flex-direction: column; }
   .form-field input,
   .form-field select {
@@ -1552,6 +1573,9 @@
     .report-book { max-width: 320px; transform: none; margin-top: 0; }
     .report-book::before { display: none; }
     .value-title { font-size: 26px; }
+    .value-points { padding: 0 20px; margin-top: 40px; }
+    .value-list { grid-template-columns: 1fr; gap: 16px; }
+    .value-list li { padding: 24px; }
   }
 
   @media (max-width: 900px) {
@@ -1633,6 +1657,7 @@
     <!-- RIGHT: Email form + What you'll get -->
     <div class="form-card">
       <form class="lead-form" id="lead-form" novalidate>
+        <p class="form-intro">Enter your work email, and we will score your domain and email the scorecard to you.</p>
         <div class="form-field">
           <label class="sr-only" for="email">Work email (required)</label>
           <input type="email" id="email" name="email" autocomplete="email" placeholder="Work Email*" required>
@@ -1641,39 +1666,40 @@
         <p class="form-fine-print">We&rsquo;ll only use this to deliver your scorecard. No spam.</p>
       </form>
 
-      <div class="value-points" id="what-you-get">
-        <span class="mono value-eyebrow">What you&rsquo;ll get</span>
-        <ul class="value-list">
-          <li>
-            <span class="value-num">1</span>
-            <div>
-              <strong>Your AEO readiness score</strong>
-              <p>A 7-pillar diagnostic across freshness, schema, entity signals, citation worthiness, and offsite presence. Benchmarked against your top 5 competitors.</p>
-            </div>
-          </li>
-          <li>
-            <span class="value-num">2</span>
-            <div>
-              <strong>A prioritized 90-day playbook</strong>
-              <p>The exact moves to win citations in ChatGPT, Perplexity, and Google AI Overviews, ordered by impact for your category.</p>
-            </div>
-          </li>
-          <li>
-            <span class="value-num">3</span>
-            <div>
-              <strong>Competitive intelligence</strong>
-              <p>Where competitors are winning AI mentions, the listicles you&rsquo;re missing from, and the offsite signals you can pursue first.</p>
-            </div>
-          </li>
-        </ul>
-      </div>
-
       <div class="form-success" id="form-success" hidden>
         <h3 class="serif">Thanks. Your scorecard is on its way.</h3>
         <p>Our team will deliver your custom 360 AEO Scorecard within 5 business days. Keep an eye on your inbox.</p>
       </div>
     </div>
 
+  </div>
+
+  <!-- BELOW: What you'll get (3-up horizontal) -->
+  <div class="value-points" id="what-you-get">
+    <span class="mono value-eyebrow">What you&rsquo;ll get</span>
+    <ul class="value-list">
+      <li>
+        <span class="value-num">1</span>
+        <div>
+          <strong>Your AEO readiness score</strong>
+          <p>A 7-pillar diagnostic across freshness, schema, entity signals, citation worthiness, and offsite presence. Benchmarked against your top 5 competitors.</p>
+        </div>
+      </li>
+      <li>
+        <span class="value-num">2</span>
+        <div>
+          <strong>A prioritized 90-day playbook</strong>
+          <p>The exact moves to win citations in ChatGPT, Perplexity, and Google AI Overviews, ordered by impact for your category.</p>
+        </div>
+      </li>
+      <li>
+        <span class="value-num">3</span>
+        <div>
+          <strong>Competitive intelligence</strong>
+          <p>Where competitors are winning AI mentions, the listicles you&rsquo;re missing from, and the offsite signals you can pursue first.</p>
+        </div>
+      </li>
+    </ul>
   </div>
 </section>
 
