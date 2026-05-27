@@ -1491,7 +1491,8 @@
     border: 0;
   }
 
-  .lead-form { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+  .lead-form { display: flex; flex-direction: column; gap: 14px; }
+  .form-card .value-points { margin-top: 32px; }
   .form-field { display: flex; flex-direction: column; }
   .form-field input,
   .form-field select {
@@ -1629,8 +1630,17 @@
       </div>
     </div>
 
-    <!-- RIGHT: What you'll get + email form -->
+    <!-- RIGHT: Email form + What you'll get -->
     <div class="form-card">
+      <form class="lead-form" id="lead-form" novalidate>
+        <div class="form-field">
+          <label class="sr-only" for="email">Work email (required)</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="Work Email*" required>
+        </div>
+        <button type="submit" class="btn btn-primary form-submit">Request my scorecard &rarr;</button>
+        <p class="form-fine-print">We&rsquo;ll only use this to deliver your scorecard. No spam.</p>
+      </form>
+
       <div class="value-points" id="what-you-get">
         <span class="mono value-eyebrow">What you&rsquo;ll get</span>
         <ul class="value-list">
@@ -1657,15 +1667,6 @@
           </li>
         </ul>
       </div>
-
-      <form class="lead-form" id="lead-form" novalidate>
-        <div class="form-field">
-          <label class="sr-only" for="email">Work email (required)</label>
-          <input type="email" id="email" name="email" autocomplete="email" placeholder="Work Email*" required>
-        </div>
-        <button type="submit" class="btn btn-primary form-submit">Request my scorecard &rarr;</button>
-        <p class="form-fine-print">We&rsquo;ll only use this to deliver your scorecard. No spam.</p>
-      </form>
 
       <div class="form-success" id="form-success" hidden>
         <h3 class="serif">Thanks. Your scorecard is on its way.</h3>
