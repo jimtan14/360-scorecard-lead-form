@@ -1491,7 +1491,7 @@
     border: 0;
   }
 
-  .lead-form { display: flex; flex-direction: column; gap: 14px; }
+  .lead-form { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
   .form-field { display: flex; flex-direction: column; }
   .form-field input,
   .form-field select {
@@ -1586,7 +1586,7 @@
 <section class="form-section" id="request-form">
   <div class="form-section-inner">
 
-    <!-- LEFT: Report visual + value points -->
+    <!-- LEFT: Report visual -->
     <div class="form-visual-col">
       <div class="report-book" aria-label="360 AEO Scorecard report cover">
         <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
@@ -1627,7 +1627,10 @@
           <text x="327" y="463" fill="#000d05" font-family="'Saans Mono', 'DM Mono', monospace" font-size="10" font-weight="600" letter-spacing="1" text-anchor="middle">2026</text>
         </svg>
       </div>
+    </div>
 
+    <!-- RIGHT: What you'll get + email form -->
+    <div class="form-card">
       <div class="value-points" id="what-you-get">
         <span class="mono value-eyebrow">What you&rsquo;ll get</span>
         <ul class="value-list">
@@ -1654,58 +1657,11 @@
           </li>
         </ul>
       </div>
-    </div>
-
-    <!-- RIGHT: Form card -->
-    <div class="form-card">
-      <h2>Request your scorecard</h2>
-      <p>Tell us about your business. We&rsquo;ll deliver your custom 360 AEO Scorecard within 5 business days.</p>
 
       <form class="lead-form" id="lead-form" novalidate>
         <div class="form-field">
-          <label class="sr-only" for="name">Name (required)</label>
-          <input type="text" id="name" name="name" autocomplete="name" placeholder="Name*" required>
-        </div>
-        <div class="form-field">
           <label class="sr-only" for="email">Work email (required)</label>
           <input type="email" id="email" name="email" autocomplete="email" placeholder="Work Email*" required>
-        </div>
-        <div class="form-field">
-          <label class="sr-only" for="spend">Estimated monthly spend on Content / SEO (required)</label>
-          <select id="spend" name="spend" required>
-            <option value="" disabled selected>Estimated monthly spend on Content / SEO*</option>
-            <option>Less than $5K / month</option>
-            <option>$5K &ndash; $20K / month</option>
-            <option>$20K &ndash; $50K / month</option>
-            <option>$50K &ndash; $100K / month</option>
-            <option>$100K+ / month</option>
-          </select>
-        </div>
-        <div class="form-field">
-          <label class="sr-only" for="employees">Number of employees (required)</label>
-          <select id="employees" name="employees" required>
-            <option value="" disabled selected>Number of employees*</option>
-            <option>1 &ndash; 10</option>
-            <option>11 &ndash; 50</option>
-            <option>51 &ndash; 200</option>
-            <option>201 &ndash; 500</option>
-            <option>501 &ndash; 1,000</option>
-            <option>1,001 &ndash; 5,000</option>
-            <option>5,000+</option>
-          </select>
-        </div>
-        <div class="form-field">
-          <label class="sr-only" for="source">How did you hear about AirOps? (required)</label>
-          <select id="source" name="source" required>
-            <option value="" disabled selected>How did you hear about AirOps?*</option>
-            <option>Search engine</option>
-            <option>AI assistant (ChatGPT, Perplexity, Claude, etc.)</option>
-            <option>Social media (LinkedIn, X, etc.)</option>
-            <option>Referred by a colleague</option>
-            <option>Event or conference</option>
-            <option>Podcast or newsletter</option>
-            <option>Other</option>
-          </select>
         </div>
         <button type="submit" class="btn btn-primary form-submit">Request my scorecard &rarr;</button>
         <p class="form-fine-print">We&rsquo;ll only use this to deliver your scorecard. No spam.</p>
