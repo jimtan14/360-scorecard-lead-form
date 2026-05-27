@@ -1438,7 +1438,7 @@
     flex-direction: column;
     gap: 12px;
     padding: 32px 28px;
-    background: #eef9f3;
+    background: var(--white);
     border: 1px solid #d4e8da;
   }
   .value-num {
@@ -1478,14 +1478,14 @@
     color: var(--near-black);
     z-index: 4;
   }
-  .form-card h2 {
+  .form-card h1 {
     font-family: 'Serrif', Georgia, serif;
     font-weight: 400;
     font-size: 40px;
     line-height: 1.1;
     letter-spacing: -0.02em;
     color: #002910;
-    margin-bottom: 16px;
+    margin: 0 0 24px;
   }
   .form-card > p {
     font-family: 'Saans', 'Inter', 'Helvetica Neue', sans-serif;
@@ -1569,7 +1569,7 @@
     .form-section { padding: 24px 20px 60px; }
     .form-section-inner { grid-template-columns: 1fr; gap: 40px; }
     .form-card { position: static; padding: 28px; margin-top: 0; }
-    .form-card h2 { font-size: 26px; }
+    .form-card h1 { font-size: 28px; }
     .report-book { max-width: 320px; transform: none; margin-top: 0; }
     .report-book::before { display: none; }
     .value-title { font-size: 26px; }
@@ -1603,7 +1603,6 @@
   <div class="hero-blob hero-blob-4"></div>
   <div class="hero-content">
     <span class="pill pill-outline" style="margin-bottom: 24px;">360 AEO Strategy Scorecard</span>
-    <h1 class="hero-account">Where does your brand rank in AI search? Get your free scorecard.</h1>
   </div>
 </section>
 
@@ -1654,8 +1653,9 @@
       </div>
     </div>
 
-    <!-- RIGHT: Email form + What you'll get -->
+    <!-- RIGHT: Email form -->
     <div class="form-card">
+      <h1>See where your brand shows up in AI search, and get a personalized 90-day plan to fix the gaps.</h1>
       <form class="lead-form" id="lead-form" novalidate>
         <p class="form-intro">Enter your work email, and we will score your domain and email the scorecard to you.</p>
         <div class="form-field">
