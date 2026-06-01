@@ -156,7 +156,7 @@ fbq('track', 'PageView');
   .hero {
     position: relative;
     min-height: 760px;
-    padding: 110px 48px 68px;
+    padding: 142px 48px 68px;
     overflow: hidden;
     text-align: center;
     background: var(--cream);
@@ -253,6 +253,10 @@ fbq('track', 'PageView');
     display: flex;
     flex-direction: column;
     gap: 18px;
+  }
+
+  .hubspot-form-embed {
+    display: none;
   }
 
   .form-field input {
@@ -640,7 +644,7 @@ fbq('track', 'PageView');
 
   @media (max-width: 1000px) {
     .header { padding: 0 20px; top: 20px; }
-    .hero { padding: 92px 20px 56px; min-height: auto; }
+    .hero { padding: 124px 20px 56px; min-height: auto; }
     .hero h1 { font-size: 56px; }
     .hero-subtitle { font-size: 18px; }
     .value-section {
@@ -707,6 +711,8 @@ src="https://www.facebook.com/tr?id=1315475906231394&ev=PageView&noscript=1" alt
           class="lead-form"
           id="lead-form"
           data-hubspot-portal-id="21510907"
+          data-hubspot-form-id="dd7b3b85-ab67-4c70-afa4-6fff65193c48"
+          data-hubspot-region="na1"
           data-submit-endpoint="/api/lead-form"
           data-local-submit-endpoint="https://scorecard.airops.com/api/lead-form"
           data-thank-you-path="https://scorecard.airops.com/thank-you"
@@ -720,6 +726,7 @@ src="https://www.facebook.com/tr?id=1315475906231394&ev=PageView&noscript=1" alt
           <p class="form-fine-print">Built on the proven playbook used by Chime, Carta, Rippling, Ramp, and Asana.</p>
           <p class="form-error" role="alert"></p>
         </form>
+        <div id="hubspot-scorecard-form" class="hubspot-form-embed" aria-hidden="true"></div>
       </div>
     </div>
   </section>
@@ -899,6 +906,19 @@ src="https://www.facebook.com/tr?id=1315475906231394&ev=PageView&noscript=1" alt
   </div>
 </footer>
 
+<script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/embed/v2.js"></script>
+<script>
+  window.addEventListener('load', function () {
+    if (!window.hbspt || !window.hbspt.forms) return;
+
+    hbspt.forms.create({
+      portalId: "21510907",
+      formId: "dd7b3b85-ab67-4c70-afa4-6fff65193c48",
+      region: "na1",
+      target: "#hubspot-scorecard-form"
+    });
+  });
+</script>
 <script>
   (function () {
     const form = document.getElementById('lead-form');
@@ -935,6 +955,16 @@ src="https://www.facebook.com/tr?id=1315475906231394&ev=PageView&noscript=1" alt
       return configured;
     }
 
+    function getCookie(name) {
+      const match = document.cookie.match(new RegExp('(?:^|; )' + name.replace(/[.$?*|{}()[\]\\/+^]/g, '\\$&') + '=([^;]*)'));
+      if (!match) return '';
+      try {
+        return decodeURIComponent(match[1]);
+      } catch (err) {
+        return match[1];
+      }
+    }
+
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
       clearError();
@@ -961,7 +991,12 @@ src="https://www.facebook.com/tr?id=1315475906231394&ev=PageView&noscript=1" alt
         const response = await fetch(getSubmitEndpoint(), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: email })
+          body: JSON.stringify({
+            email: email,
+            hutk: getCookie('hubspotutk'),
+            pageName: document.title,
+            pageUri: window.location.href
+          })
         });
         const payload = await response.json().catch(function () { return {}; });
 
