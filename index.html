@@ -1,14 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N8L68B2M');</script>
+<!-- End Google Tag Manager -->
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1315475906231394');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Get your 360 AEO Strategy Scorecard | AirOps</title>
 <link rel="shortcut icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
 <style>
-  /* AirOps brand fonts */
   @font-face { font-family: 'Saans'; src: url('fonts/Saans-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
   @font-face { font-family: 'Saans'; src: url('fonts/Saans-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
   @font-face { font-family: 'Saans'; src: url('fonts/Saans-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
@@ -19,37 +40,44 @@
   :root {
     --white: #ffffff;
     --cream: #FAF7EE;
-    --cream-deep: #F2EEDE;
-    --off-white: #FAF7EE;
     --near-black: #0A1A10;
-    --green-50: #EDEDE2;
-    --green-100: #DDE2D5;
-    --green-200: #C5EDD5;
-    --green-500: #0F6A3A;
+    --green-ink: #002910;
+    --green-900: #001408;
+    --green-700: #01200d;
     --green-600: #0F2E1B;
-    --green-700: #0a2e14;
-    --interaction: #5FFF8A;
-    --interaction-deep: #00C75A;
-    --accent-mint: #C5EDD5;
-    --accent-pink: #F0D7F0;
-    --accent-label: #E8E2D0;
-    --text-primary: #0A1A10;
+    --green-500: #057A28;
+    --bright: #00FF64;
+    --bright-hover: #00CC50;
+    --mint: #C5EDD5;
+    --pale: #EEF9F3;
+    --border: #D4E8DA;
     --text-secondary: #5A6157;
-    --text-tertiary: #9DA298;
-    --stroke-primary: #057a28;
-    --stroke-green: #057a28;
-    --risk-red: #B94524;
+    --proof-green: #7FF09E;
+    --proof-pink: #F7DDDD;
+    --proof-blue: #D6EEEF;
+    --proof-mint: #B6F1D4;
+    --proof-yellow: #ECF36C;
+    --error: #9A1F1F;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
+  html { scroll-behavior: smooth; }
+
   body {
     font-family: 'Saans', 'Inter', 'Helvetica Neue', sans-serif;
-    color: var(--text-primary);
     background: var(--cream);
+    color: var(--near-black);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .page {
+    min-height: 100vh;
+    background: var(--cream);
   }
 
   .serif {
@@ -59,1738 +87,901 @@
   }
 
   .mono {
-    font-family: 'Saans Mono', 'DM Mono', 'Courier New', monospace;
-    font-size: 11px;
+    font-family: 'Saans Mono', 'DM Mono', monospace;
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
-  /* AirOps brand eyebrow pill (Green Light variant) */
-  .pill,
-  .ao-eyebrow,
-  .value-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: fit-content;
-    font-family: 'Saans Mono', 'DM Mono', monospace;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 1.3;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 8px 16px;
-    background: #eef9f3;
-    border: 1px solid #057a28;
-    border-radius: 5px;
-    color: #057a28;
-    margin: 0;
-  }
-  .pill-dark {
-    background: #000d05;
-    color: #00ff64;
-    border-color: transparent;
-  }
-  .pill-outline {
-    background: transparent;
-    border-color: #057a28;
-    color: #002910;
+  .header {
+    position: fixed;
+    top: 32px;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+    padding: 0 48px;
+    pointer-events: none;
   }
 
-  /* AirOps primary button: bright green pill, no glow */
+  .header-inner {
+    max-width: 1344px;
+    height: 68px;
+    margin: 0 auto;
+    padding: 0 10px 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 999px;
+    box-shadow: 0 7px 26px rgba(10, 26, 16, 0.08);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    pointer-events: auto;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+  }
+
+  .logo img {
+    width: 100px;
+    height: auto;
+    display: block;
+  }
+
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    padding: 16px 24px;
-    border: none;
-    border-radius: 58px;
-    font-family: 'Saans', 'Inter', 'Helvetica Neue', sans-serif;
-    font-weight: 500;
-    font-size: 18px;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 28px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--bright);
+    color: var(--green-ink);
+    font-family: 'Saans', 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
     line-height: 1;
     cursor: pointer;
-    transition: background 0.15s ease;
-    text-decoration: none;
-    background: #00ff64;
-    color: #002910;
-    box-shadow: none;
-  }
-  .btn:hover { background: #00cc50; }
-  .btn-primary,
-  .btn-accent {
-    background: #00ff64;
-    color: #002910;
-    border: none;
-    box-shadow: none;
-  }
-  .btn-primary:hover,
-  .btn-accent:hover { background: #00cc50; }
-  /* Secondary: sharp corners, pale green */
-  .btn-secondary {
-    background: #eef9f3;
-    color: #002910;
-    border-radius: 0;
-    border: none;
-    box-shadow: none;
-  }
-  .btn-secondary:hover { background: #ccffe0; }
-
-  /* HEADER - floating island nav */
-  .header {
-    background: transparent;
-    padding: 16px 24px 0;
-    position: sticky;
-    top: 16px;
-    z-index: 100;
-  }
-  .header-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 10px 18px 10px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 32px;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: saturate(180%) blur(14px);
-    -webkit-backdrop-filter: saturate(180%) blur(14px);
-    border: none;
-    border-radius: 999px;
-    box-shadow: 0 6px 28px rgba(10, 26, 16, 0.06);
+    transition: background 0.16s ease, transform 0.16s ease;
   }
 
-  .logo {
-    display: inline-flex;
-    align-items: center;
-    text-decoration: none;
-    flex-shrink: 0;
-  }
+  .btn:hover { background: var(--bright-hover); }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { cursor: wait; opacity: 0.72; }
 
-  .logo img {
-    height: 28px;
-    width: auto;
-    display: block;
-  }
-
-  .header-nav {
-    display: flex;
-    gap: 36px;
-    align-items: center;
-    flex: 1;
-  }
-
-  .header-nav a {
-    font-family: 'Saans', 'Inter', 'Helvetica Neue', sans-serif;
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--near-black);
-    text-decoration: none;
-    transition: opacity 0.15s ease;
-  }
-
-  .header-nav a:hover { opacity: 0.65; }
-
-  .header-actions {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    margin-left: auto;
-  }
-
-  .btn-share {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 11px 18px;
-    border-radius: 999px;
-    background: transparent;
-    color: var(--near-black);
-    border: 1px solid var(--stroke-primary);
-    font-family: 'Saans', 'Inter', 'Helvetica Neue', sans-serif;
-    font-weight: 500;
-    font-size: 14px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    text-decoration: none;
-    box-shadow: none;
-  }
-
-  .btn-share:hover {
-    background: var(--cream);
-    border-color: var(--near-black);
-    box-shadow: none;
-  }
-
-  .btn-share.copied {
-    background: var(--green-200);
-    border-color: var(--green-500);
-    color: var(--green-600);
-  }
-
-  .btn-share svg {
-    flex-shrink: 0;
-  }
-
-  @media (max-width: 800px) {
-    .header-nav { display: none; }
-    .header-inner { padding: 12px 12px 12px 24px; gap: 16px; }
-  }
-
-  /* HERO */
   .hero {
-    padding: 96px 48px 144px;
-    background: var(--cream);
+    position: relative;
+    min-height: 760px;
+    padding: 110px 48px 68px;
+    overflow: hidden;
     text-align: center;
-    position: relative;
+    background: var(--cream);
+    isolation: isolate;
   }
 
-  .hero-blob {
-    position: absolute !important;
-    border-radius: 50%;
-    filter: blur(90px);
+  .hero::before,
+  .hero::after {
+    content: "";
+    position: absolute;
     pointer-events: none;
+  }
+
+  .hero::before {
+    inset: -180px -160px -360px;
     z-index: 0;
+    background:
+      radial-gradient(circle at 88% 6%, rgba(34, 230, 112, 0.36) 0 11%, rgba(43, 233, 111, 0.24) 20%, transparent 38%),
+      radial-gradient(circle at 68% 42%, rgba(143, 236, 220, 0.28) 0 14%, rgba(164, 240, 224, 0.2) 24%, transparent 42%),
+      radial-gradient(circle at 8% 34%, rgba(184, 240, 232, 0.26) 0 13%, rgba(200, 244, 236, 0.18) 24%, transparent 40%),
+      radial-gradient(circle at 6% 88%, rgba(204, 255, 224, 0.38) 0 17%, rgba(223, 245, 229, 0.24) 28%, transparent 48%);
+    filter: blur(72px);
+    opacity: 1;
   }
 
-  .hero-content {
+  .hero::after {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    height: 240px;
+    background: linear-gradient(180deg, rgba(250, 247, 238, 0), var(--cream));
+  }
+
+  .hero-inner {
     position: relative;
     z-index: 1;
+    max-width: 1060px;
+    margin: 0 auto;
   }
 
-  /* Saturated neon green - top right */
-  .hero-blob-1 {
-    width: 640px;
-    height: 580px;
-    background: radial-gradient(circle, #22E670 0%, #2BE96F 40%, transparent 75%);
-    top: -140px;
-    right: -80px;
-    opacity: 0.35;
-  }
-  /* Mint/cyan - middle */
-  .hero-blob-2 {
-    width: 620px;
-    height: 560px;
-    background: radial-gradient(circle, #8FECDC 0%, #A4F0E0 45%, transparent 78%);
-    top: 22%;
-    right: 14%;
-    opacity: 0.3;
-  }
-  /* Light green - bottom left */
-  .hero-blob-3 {
-    width: 820px;
-    height: 720px;
-    background: radial-gradient(circle, #CCFFE0 0%, #DFF5E5 40%, transparent 80%);
-    bottom: -360px;
-    left: -140px;
-    opacity: 0.4;
-  }
-  /* Light cyan - left mid */
-  .hero-blob-4 {
-    width: 520px;
-    height: 460px;
-    background: radial-gradient(circle, #B8F0E8 0%, #C8F4EC 45%, transparent 78%);
-    top: 18%;
-    left: 6%;
-    opacity: 0.28;
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 9px 24px;
+    border: 1px solid var(--green-500);
+    border-radius: 5px;
+    color: var(--green-ink);
+    font-family: 'Saans Mono', 'DM Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-transform: uppercase;
   }
 
-  .hero > *:not(.hero-blob) {
-    position: relative;
-    z-index: 1;
-  }
-
-  .hero-pill {
-    margin-bottom: 20px;
-    margin-top: 12px;
-  }
-
-  .hero-logo {
-    width: 72px;
-    height: 72px;
-    object-fit: contain;
-    background: var(--white);
-    border: 1px solid var(--stroke-green);
-    border-radius: 16px;
-    padding: 10px;
-    margin: 0 auto 20px;
-    display: block;
-  }
-
-  .hero-account {
+  .hero h1 {
+    max-width: 1016px;
+    margin: 36px auto 0;
+    color: var(--green-ink);
     font-family: 'Serrif', Georgia, serif;
-    font-size: 72px;
+    font-size: clamp(54px, 6vw, 86px);
     font-weight: 400;
-    letter-spacing: -0.02em;
-    line-height: 1.0;
-    margin: 24px auto 0;
-    color: #002910;
-    max-width: 960px;
-  }
-  .hero-h1-logo {
-    display: inline-block;
-    height: 0.78em;
-    width: auto;
-    vertical-align: baseline;
-    transform: translateY(0.06em);
-    filter: brightness(0);
-    margin-right: 0.08em;
-  }
-
-  .hero-account .accent {
-    color: var(--green-500);
-    font-style: italic;
+    letter-spacing: -0.025em;
+    line-height: 0.99;
   }
 
   .hero-subtitle {
-    font-size: 20px;
-    color: var(--text-secondary);
-    margin: 24px auto 0;
-    max-width: 760px;
-    line-height: 1.5;
-  }
-
-  /* Make every section after the hero sit above the decorative blobs */
-  .score-section,
-  .breakdown,
-  .radar-section,
-  .risks-section,
-  .mid-cta,
-  .competitors-section,
-  .proof-section,
-  .playbooks-section,
-  .final-cta,
-  .footer {
-    position: relative;
-    z-index: 1;
-  }
-
-  /* SCORE SECTION */
-  .score-section {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 48px 64px;
-    display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: 40px;
-    align-items: stretch;
-  }
-
-  .score-card {
-    background: var(--green-600);
-    color: var(--white);
-    padding: 48px 40px;
-    border: 1px solid var(--green-600);
-  }
-
-  .score-label {
-    font-family: 'Saans Mono', 'DM Mono', monospace;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--interaction);
-    margin-bottom: 24px;
-  }
-
-  .score-head {
-    margin-bottom: 36px;
-  }
-
-  .score-sublabel {
-    font-family: 'Saans Mono', 'DM Mono', monospace;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--interaction);
-    margin-top: 4px;
-  }
-
-  .score-compare {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    margin-bottom: 32px;
-  }
-
-  .score-number {
-    font-family: 'Serrif', Georgia, serif;
-    font-size: 200px;
-    font-weight: 400;
-    letter-spacing: -0.05em;
-    line-height: 0.9;
-    color: var(--interaction);
-    flex-shrink: 0;
-  }
-
-  .score-versus {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .score-versus-label {
-    font-family: 'Saans Mono', 'DM Mono', monospace;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.55);
-  }
-
-  .score-versus-label sup {
-    font-size: 12px;
-  }
-
-  .score-competitor {
-    font-family: 'Serrif', Georgia, serif;
-    font-size: 80px;
-    font-weight: 400;
-    letter-spacing: -0.03em;
-    line-height: 1;
-    color: rgba(255,255,255,0.4);
-  }
-
-  .score-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .score-footnote {
-    font-size: 13px;
-    color: rgba(255,255,255,0.55);
-    line-height: 1.4;
-  }
-
-  .score-footnote sup {
-    margin-right: 2px;
-  }
-
-  .score-divider {
-    height: 1px;
-    background: rgba(255,255,255,0.15);
-    margin: 28px 0;
-  }
-
-  .competitor-line {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 14px;
-    color: rgba(255,255,255,0.7);
-  }
-
-  .competitor-line strong {
-    font-family: 'Serrif', Georgia, serif;
-    font-size: 24px;
-    font-weight: 400;
-    color: var(--white);
-  }
-
-  .competitor-logos {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .competitor-logos img {
-    width: 36px;
-    height: 36px;
-    object-fit: contain;
-    background: var(--white);
-    border-radius: 8px;
-    padding: 4px;
-  }
-
-  .read-card {
-    background: var(--white);
-    border: 1px solid var(--stroke-green);
-    padding: 32px 32px 28px;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .chart-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 4px;
-  }
-
-  .chart-title {
-    font-family: 'Serrif', Georgia, serif;
-    font-size: 26px;
-    font-weight: 400;
-    letter-spacing: -0.02em;
+    max-width: 830px;
+    margin: 28px auto 0;
     color: var(--near-black);
+    font-size: 21px;
+    line-height: 1.48;
   }
 
-  .chart-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--green-200);
-    color: var(--near-black);
-    border-radius: 999px;
-    padding: 4px 10px 4px 6px;
-    font-size: 12px;
-    font-weight: 600;
-  }
-
-  .chart-pill::before {
-    content: "3";
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--green-600);
-    color: var(--interaction);
-    font-size: 11px;
-    font-weight: 700;
-  }
-
-  .chart-subtitle {
-    font-size: 14px;
-    color: var(--text-secondary);
-    margin-bottom: 20px;
-  }
-
-  .chart-svg {
-    width: 100%;
-    height: auto;
-    display: block;
-    margin-bottom: 16px;
-  }
-
-  .chart-svg .grid { stroke: #E4E4E2; stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
-  .chart-svg .axis-text { font-family: 'Saans', 'Inter', sans-serif; font-size: 11px; fill: var(--text-tertiary); font-weight: 500; }
-  .chart-svg .line { stroke: var(--green-600); stroke-width: 2.2; fill: none; stroke-linejoin: round; stroke-linecap: round; }
-  .chart-svg .area { fill: var(--green-600); opacity: 0.08; }
-  .chart-svg .dot { fill: var(--green-600); }
-
-  .chart-warning {
-    background: #FFF4E0;
-    border-left: 3px solid var(--risk-red);
-    padding: 14px 16px;
-    margin-bottom: 20px;
-    font-size: 14px;
-    line-height: 1.4;
-    color: var(--near-black);
-    font-weight: 500;
-  }
-
-  .chart-warning strong {
-    color: var(--risk-red);
-    font-weight: 700;
-  }
-
-  /* SCORING BREAKDOWN */
-  .breakdown {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 48px 64px;
-  }
-
-  .section-header {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
-    margin-bottom: 48px;
-    border-bottom: none;
-    padding-bottom: 0;
-  }
-  .section-title {
-    font-family: 'Serrif', Georgia, serif;
-    font-size: 56px;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    line-height: 1.0;
-    color: #002910;
-  }
-  .section-meta {
-    font-family: 'Saans Mono', 'DM Mono', monospace;
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #5A6157;
-  }
-
-  /* COMBINED MODULE */
-  .combined-card {
-    border: 1px solid var(--stroke-green);
-    background: var(--white);
-  }
-
-  .metrics-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 0;
-    background: var(--white);
-    border-bottom: 1px solid var(--stroke-green);
-  }
-
-  .metric-cell {
-    padding: 28px 20px;
-    border-right: 1px solid var(--stroke-green);
-    position: relative;
-    cursor: pointer;
-    transition: background 0.15s ease;
-    background: transparent;
-    border-top: none;
-    border-left: none;
-    border-bottom: none;
-    font-family: inherit;
+  .hero-form-wrap {
+    max-width: 590px;
+    margin: 42px auto 0;
     text-align: left;
+  }
+
+  .form-intro {
+    margin-bottom: 14px;
+    color: var(--green-700);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.55;
+    text-align: center;
+  }
+
+  .lead-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .form-field input {
     width: 100%;
-  }
-
-  .metric-cell:last-child { border-right: none; }
-  .metric-cell:hover { background: var(--green-50); }
-
-  .metric-cell.active {
-    background: var(--green-50);
-    box-shadow: inset 0 -3px 0 var(--green-500);
-  }
-  .metric-cell.active .metric-score { color: var(--green-500); }
-
-  .metric-label {
-    font-family: 'Saans Mono', 'DM Mono', monospace;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-secondary);
-    margin-bottom: 16px;
-    min-height: 26px;
-  }
-
-  .metric-score {
-    font-family: 'Serrif', Georgia, serif;
-    font-size: 42px;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    line-height: 1;
-    color: var(--near-black);
-  }
-
-  .metric-denom {
+    height: 62px;
+    padding: 0 22px;
+    border: 1px solid var(--border);
+    border-radius: 0;
+    background: var(--white);
+    color: var(--green-ink);
+    font-family: inherit;
     font-size: 16px;
-    color: var(--text-tertiary);
   }
 
-  .metric-bar {
-    height: 4px;
-    background: var(--green-100);
-    margin-top: 16px;
-    position: relative;
+  .form-field input::placeholder { color: #6B7269; }
+
+  .form-field input:focus {
+    outline: none;
+    border-color: var(--green-500);
+    box-shadow: 0 0 0 3px rgba(0, 255, 100, 0.18);
   }
 
-  .metric-bar-fill {
-    height: 100%;
-    background: var(--green-500);
-  }
-
-  .gated-metrics {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0;
-    background: var(--white);
-    position: relative;
-    overflow: hidden;
-    border-bottom: 1px solid var(--stroke-green);
-  }
-
-  .gated-metrics .metric-cell {
-    /* gating removed: all metrics shown */
-  }
-
-  .gate-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(248,255,250,0) 0%, rgba(248,255,250,0.95) 60%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    padding: 24px;
-  }
-
-  .gate-text {
-    font-family: 'Saans Mono', 'DM Mono', monospace;
-    font-size: 12px;
+  .form-submit {
+    width: 100%;
+    min-height: 62px;
+    font-size: 18px;
     font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--near-black);
-    margin-bottom: 12px;
-    background: var(--accent-label);
-    padding: 6px 12px;
   }
 
-  .unlock-strip {
-    border-top: 1px solid var(--stroke-green);
-    padding: 28px 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 24px;
-    background: var(--green-50);
-  }
-
-  .unlock-strip .gate-text {
-    margin-bottom: 0;
-  }
-
-  /* RADAR CHART */
-  .radar-section {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 48px 64px;
-  }
-
-  .radar-card {
-    background: var(--white);
-    padding: 40px;
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 40px;
-    align-items: center;
-  }
-
-  .radar-stats {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  .radar-stat {
-    padding: 20px 0;
-    border-bottom: 1px solid var(--stroke-green);
-  }
-
-  .radar-stat:last-child { border-bottom: none; }
-
-  .radar-stat-label {
-    font-family: 'Saans Mono', 'DM Mono', monospace;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  .form-fine-print {
+    margin-top: 2px;
     color: var(--text-secondary);
-    margin-bottom: 8px;
-  }
-
-  .radar-stat-value {
-    font-family: 'Serrif', Georgia, serif;
-    font-size: 40px;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    line-height: 1;
-  }
-
-  .radar-stat-description {
     font-size: 13px;
     line-height: 1.5;
-    color: var(--text-secondary);
-    margin-top: 8px;
+    text-align: center;
   }
 
-  .radar-chart-wrap {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  /* STRATEGIC RISKS */
-  .risks-section {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 48px 64px;
-  }
-
-  .risks-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-    border: 1px solid var(--stroke-green);
-    background: var(--white);
-  }
-
-  .risk-card {
-    padding: 32px;
-    border-right: 1px solid var(--stroke-green);
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .risk-card:last-child { border-right: none; }
-
-  .risk-number {
-    font-family: 'Saans Mono', 'DM Mono', monospace;
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    color: var(--text-tertiary);
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-
-  .risk-tag {
-    display: inline-flex;
-    align-items: center;
-    padding: 6px 14px;
-    background: var(--risk-red);
-    color: var(--white);
-    font-family: 'Saans Mono', 'DM Mono', monospace;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    width: fit-content;
-  }
-
-  .risk-tag.high {
-    background: var(--near-black);
-  }
-
-  .risk-title {
-    font-family: 'Serrif', Georgia, serif;
-    font-size: 22px;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 1.25;
-    color: var(--near-black);
-  }
-
-  .risk-detail {
-    font-size: 13px;
-    color: var(--text-secondary);
-    line-height: 1.55;
-    padding-top: 16px;
-    border-top: 1px solid var(--stroke-green);
-  }
-
-  .risk-detail strong {
-    color: var(--near-black);
-    font-weight: 600;
-  }
-
-  /* MID CTA */
-  .mid-cta {
-    max-width: 1200px;
-    margin: 0 auto 64px;
-    padding: 0 48px;
-  }
-
-  .mid-cta-inner {
-    background: var(--green-600);
-    padding: 48px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 40px;
-  }
-
-  .mid-cta-text {
-    color: var(--white);
-    font-family: 'Serrif', Georgia, serif;
-    font-size: 28px;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 1.25;
-    flex: 1;
-  }
-
-  /* COMPETITORS */
-  .competitors-section {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 48px 64px;
-  }
-
-  .comp-table {
-    background: var(--white);
-    border: 1px solid var(--stroke-green);
-  }
-
-  .comp-row {
-    display: grid;
-    grid-template-columns: 60px 40px 200px 1fr 100px;
-    align-items: center;
-    padding: 24px 32px;
-    border-bottom: 1px solid var(--stroke-green);
-    gap: 20px;
-  }
-
-  .comp-logo {
-    width: 36px;
-    height: 36px;
-    border: 1px solid var(--stroke-green);
-    background: var(--white);
-    object-fit: contain;
-    padding: 4px;
-    display: block;
-  }
-
-  .comp-logo-spacer { width: 36px; height: 36px; }
-
-  .comp-row:last-child { border-bottom: none; }
-
-  .comp-header {
-    background: var(--green-50);
-    border-bottom: 1px solid var(--stroke-green);
-  }
-
-  .comp-header .comp-name,
-  .comp-header .comp-rank,
-  .comp-header .comp-why,
-  .comp-header .comp-share {
-    font-family: 'Saans Mono', 'DM Mono', monospace;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--near-black);
-  }
-
-  .comp-rank {
-    font-family: 'Serrif', Georgia, serif;
-    font-size: 24px;
-    font-weight: 400;
-    color: var(--text-tertiary);
-  }
-
-  .comp-name {
-    font-family: 'Serrif', Georgia, serif;
-    font-size: 22px;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    color: var(--near-black);
-  }
-
-  .comp-why {
+  .form-error {
+    display: none;
+    color: var(--error);
     font-size: 14px;
-    color: var(--text-secondary);
-    line-height: 1.5;
-  }
-
-  .comp-share {
-    font-family: 'Serrif', Georgia, serif;
-    font-size: 24px;
-    font-weight: 400;
-    color: var(--green-500);
-    text-align: right;
-  }
-
-  /* YOUR row highlight */
-  .comp-row-you {
-    background: var(--interaction);
-    border-left: 4px solid var(--near-black);
-    padding-left: 28px;
-  }
-
-  .comp-row-you .comp-rank {
-    font-family: 'Saans Mono', 'DM Mono', monospace;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: var(--near-black);
-    background: var(--near-black);
-    color: var(--interaction);
-    padding: 4px 8px;
-    border-radius: 999px;
-    text-align: center;
-    width: fit-content;
-  }
-
-  .comp-row-you .comp-name {
-    color: var(--near-black);
-    font-weight: 600;
-  }
-
-  .comp-row-you .comp-why {
-    color: var(--near-black);
-    font-weight: 600;
-  }
-
-  .comp-row-you .comp-share {
-    color: var(--near-black);
-    font-weight: 700;
-  }
-
-  .comp-row-you .comp-logo {
-    border-color: var(--near-black);
-  }
-
-  /* PROOF / CASE STUDIES */
-  .proof-section {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 48px 120px;
-  }
-  .proof-section .section-header {
-    align-items: center;
+    line-height: 1.45;
     text-align: center;
   }
-  .proof-section .section-title { max-width: 880px; }
-  .proof-grid {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 20px;
-  }
-  /* Downward pyramid: 3 cards top row, 2 cards centered below */
-  .proof-card:nth-child(1) { grid-column: 1 / span 2; }
-  .proof-card:nth-child(2) { grid-column: 3 / span 2; }
-  .proof-card:nth-child(3) { grid-column: 5 / span 2; }
-  .proof-card:nth-child(4) { grid-column: 2 / span 2; }
-  .proof-card:nth-child(5) { grid-column: 4 / span 2; }
-  .proof-card {
-    border-radius: 0;
-    padding: 40px 44px 36px;
-    display: flex;
-    flex-direction: column;
-    min-height: 460px;
-    color: var(--near-black);
-    text-decoration: none;
-    cursor: pointer;
-    transition: filter 0.2s ease, transform 0.2s ease;
-  }
-  .proof-card:hover {
-    filter: brightness(0.93);
-  }
-  .proof-card:hover .proof-link {
-    background: #ccffe0;
-  }
-  .proof-card-mint   { background: #B6F1D4; }
-  .proof-card-blue   { background: #D6EEEF; }
-  .proof-card-yellow { background: #ECF36C; }
-  .proof-card-pink   { background: #F7DDDD; }
-  .proof-card-green  { background: #7FF09E; }
 
-  .proof-metric {
-    font-family: 'Serrif', Georgia, serif;
-    font-size: 96px;
-    font-weight: 400;
-    letter-spacing: -0.04em;
-    line-height: 0.9;
-    color: var(--near-black);
-    margin-bottom: 20px;
-  }
-  .proof-label {
-    font-family: 'Saans', 'Inter', 'Helvetica Neue', sans-serif;
-    font-size: 28px;
-    font-weight: 500;
-    line-height: 1.2;
-    color: var(--near-black);
-    margin-bottom: auto;
-    letter-spacing: -0.01em;
-  }
-  .proof-footer {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-end;
-    gap: 24px;
-    margin-top: 32px;
-  }
-  .proof-brand {
-    display: inline-flex;
-    align-items: center;
-    height: 56px;
-    max-width: 240px;
-  }
-  .proof-brand img {
-    max-height: 56px;
-    max-width: 240px;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    object-position: left bottom;
-    display: block;
-    filter: brightness(0);
-  }
-  .proof-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 14px 22px;
-    background: #eef9f3;
-    border-radius: 0;
-    font-family: 'Saans', 'Inter', 'Helvetica Neue', sans-serif;
-    font-weight: 500;
-    font-size: 18px;
-    color: var(--near-black);
-    text-decoration: none;
-    white-space: nowrap;
-    transition: background 0.18s ease;
-  }
-  .proof-link:hover { background: #ccffe0; }
-
-  @media (max-width: 1100px) {
-    .proof-grid { grid-template-columns: repeat(3, 1fr); }
-  }
-  @media (max-width: 700px) {
-    .proof-grid { grid-template-columns: 1fr; }
-  }
-
-  /* PLAYBOOKS */
-  .playbooks-section {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 48px 64px;
-  }
-
-  .playbooks-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-bottom: 32px;
-  }
-
-  .playbook-card {
-    background: var(--white);
-    border: 1px solid var(--stroke-green);
-    padding: 32px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    min-height: 280px;
-    position: relative;
-  }
-
-  .playbook-label {
-    font-family: 'Saans Mono', 'DM Mono', monospace;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--green-500);
-  }
-
-  .playbook-title {
-    font-family: 'Serrif', Georgia, serif;
-    font-size: 24px;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 1.2;
-    color: var(--near-black);
-  }
-
-  .playbook-body {
-    font-size: 14px;
-    color: var(--text-secondary);
-    line-height: 1.55;
-    flex: 1;
-    filter: blur(5px);
-    opacity: 0.7;
-    user-select: none;
-  }
-
-  .playbook-card .gate-pill {
-    position: absolute;
-    bottom: 32px;
-    left: 32px;
-    background: var(--accent-label);
-    padding: 6px 10px;
-    font-family: 'Saans Mono', 'DM Mono', monospace;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--near-black);
-  }
-
-  .playbooks-cta {
-    display: flex;
-    justify-content: center;
-  }
-
-  /* FINAL CTA */
-  .final-cta {
-    background: var(--green-600);
-    padding: 96px 48px;
-    text-align: center;
-    color: var(--white);
-  }
-
-  .final-cta-pill {
-    background: var(--interaction);
-    color: var(--near-black);
-    margin-bottom: 32px;
-  }
-
-  .final-cta h2 {
-    font-family: 'Serrif', Georgia, serif;
-    font-size: 56px;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
-    max-width: 900px;
-    margin: 0 auto 24px;
-  }
-
-  .final-cta p {
-    font-size: 18px;
-    color: rgba(255,255,255,0.7);
-    max-width: 700px;
-    margin: 0 auto 40px;
-    line-height: 1.55;
-  }
-
-  .footer {
-    background: #000;
-    color: #C5EDD5;
-    padding: 56px 48px 0;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .footer-top {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    padding-bottom: 56px;
-    gap: 32px;
-    flex-wrap: wrap;
-  }
-
-  .footer-nav {
-    display: flex;
-    gap: 32px;
-    align-items: center;
-  }
-
-  .footer-nav a {
-    font-family: 'Saans', 'Inter', 'Helvetica Neue', sans-serif;
-    font-size: 18px;
-    font-weight: 500;
-    color: #DDEEDD;
-    text-decoration: none;
-    transition: opacity 0.15s ease;
-  }
-
-  .footer-nav a:hover { opacity: 0.7; }
-
-  .footer-wordmark {
-    display: block;
-    width: 100%;
-    aspect-ratio: 784 / 252;
-    margin: 0;
-    user-select: none;
-    background-color: #FFFFFF;
-    -webkit-mask-image: url('assets/airops-wordmark.svg');
-    -webkit-mask-repeat: no-repeat;
-    -webkit-mask-position: center;
-    -webkit-mask-size: contain;
-    mask-image: url('assets/airops-wordmark.svg');
-    mask-repeat: no-repeat;
-    mask-position: center;
-    mask-size: contain;
-  }
-
-  @media (max-width: 800px) {
-    .footer-nav { display: none; }
-  }
-
-  .footer-links {
-    display: flex;
-    justify-content: flex-end;
-    gap: 36px;
-    padding: 32px 0 40px;
-  }
-
-  .footer-links a {
-    font-family: 'Saans Mono', 'DM Mono', monospace;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--interaction);
-    text-decoration: none;
-    transition: opacity 0.15s ease;
-  }
-
-  .footer-links a:hover { opacity: 0.7; }
-
-  .footer .btn-primary {
-    background: var(--interaction);
-    color: var(--near-black);
-    box-shadow: 0 0 0 6px rgba(95, 255, 138, 0.15);
-  }
-
-  /* RADAR SVG styling */
-  .radar-svg .grid-line { stroke: var(--stroke-green); stroke-width: 1; fill: none; }
-  .radar-svg .axis-line { stroke: var(--stroke-green); stroke-width: 1; transition: stroke 0.2s ease, stroke-width 0.2s ease; }
-  .radar-svg .data-shape { fill: rgba(0, 140, 68, 0.18); stroke: var(--green-500); stroke-width: 2; }
-  .radar-svg .target-shape { fill: none; stroke: var(--green-600); stroke-width: 1; stroke-dasharray: 4 4; }
-  .radar-svg .data-point { fill: var(--green-500); transition: r 0.2s ease, fill 0.2s ease; }
-  .radar-svg .data-point.active { r: 8; fill: var(--interaction); stroke: var(--green-600); stroke-width: 2; }
-  .radar-svg .axis-line.active { stroke: var(--green-500); stroke-width: 2; }
-  .radar-svg .axis-label { font-family: 'Saans Mono', 'DM Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--text-secondary); transition: fill 0.2s ease, font-weight 0.2s ease; }
-  .radar-svg .axis-label.active { fill: var(--near-black); font-weight: 700; }
-
-  /* ===== LEAD FORM SECTION ===== */
-  .form-section {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 56px 48px 80px;
-  }
-  .form-section-inner {
-    display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: 56px;
-    align-items: start;
-  }
-
-  /* Left column: report visual + value points */
-  .form-visual-col { display: flex; flex-direction: column; gap: 32px; }
-
-  .report-book {
-    position: relative;
-    width: 100%;
-    max-width: 400px;
-    margin: -120px 0 0;
-    aspect-ratio: 4 / 5;
-    perspective: 1600px;
-    transform-style: preserve-3d;
-    transform-origin: 80% center;
-    transform: none;
-    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-    z-index: 5;
-    filter:
-      drop-shadow(0 20px 40px rgba(0, 41, 16, 0.22))
-      drop-shadow(0 8px 16px rgba(0, 41, 16, 0.12));
-  }
-  .report-book:hover {
-    transform: perspective(1600px) rotateY(-30deg) rotateX(4deg) rotateZ(-6deg) translateY(-12px);
-    filter:
-      drop-shadow(0 34px 56px rgba(0, 41, 16, 0.36))
-      drop-shadow(0 12px 22px rgba(0, 41, 16, 0.20))
-      drop-shadow(-18px 0 22px rgba(0, 41, 16, 0.18));
-  }
-  .report-book svg { width: 100%; height: 100%; display: block; }
-
-  /* Holographic shimmer clipped to the cover area (viewBox 6,10 -> 386,488 of 400x500) */
-  .report-book::before {
-    content: "";
-    position: absolute;
-    top: 2%;
-    left: 1.5%;
-    width: 95%;
-    height: 95.6%;
-    pointer-events: none;
-    overflow: hidden;
-    background: linear-gradient(
-      115deg,
-      transparent 28%,
-      rgba(255, 200, 240, 0.08) 42%,
-      rgba(180, 230, 255, 0.14) 47%,
-      rgba(255, 240, 200, 0.16) 52%,
-      rgba(210, 200, 255, 0.14) 57%,
-      rgba(200, 255, 230, 0.08) 62%,
-      transparent 76%
-    );
-    background-size: 240% 100%;
-    background-position: -130% 0;
-    transition: background-position 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-    z-index: 2;
-    mix-blend-mode: screen;
-  }
-  .report-book:hover::before { background-position: 240% 0; }
-
-  .value-points {
-    max-width: 1200px;
-    margin: 56px auto 0;
-    padding: 0 48px;
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-  }
-  .value-title {
-    font-family: 'Serrif', Georgia, serif;
-    font-weight: 400;
-    font-size: 40px;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: #002910;
-  }
-  .value-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-  .value-list li {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 32px 28px;
-    background: var(--white);
-    border: 1px solid #d4e8da;
-  }
-  .value-num {
-    font-family: 'Serrif', Georgia, serif;
-    font-size: 48px;
-    font-weight: 400;
-    line-height: 1;
-    color: #057a28;
-    letter-spacing: -0.02em;
-    margin-bottom: 8px;
-  }
-  .value-list strong {
-    display: block;
-    font-family: 'Saans', 'Inter', sans-serif;
-    font-size: 22px;
-    font-weight: 500;
-    color: #001408;
-    margin-bottom: 8px;
-    letter-spacing: -0.01em;
-  }
-  .value-list p {
-    font-size: 16px;
-    color: #01200d;
-    line-height: 1.5;
-  }
-
-  /* Right column: form card (white with green-tinted shadow) */
-  .form-card {
-    background: var(--white);
-    border: none;
-    border-radius: 0;
-    padding: 44px 40px;
-    margin-top: -120px;
-    box-shadow: 0 14px 40px rgba(0, 122, 40, 0.22);
-    position: sticky;
-    top: 110px;
-    color: var(--near-black);
-    z-index: 4;
-  }
-  .form-card h1 {
-    font-family: 'Serrif', Georgia, serif;
-    font-weight: 400;
-    font-size: 40px;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: #002910;
-    margin: 0 0 24px;
-  }
-  .form-card > p {
-    font-family: 'Saans', 'Inter', 'Helvetica Neue', sans-serif;
-    color: #01200d;
-    font-size: 18px;
-    line-height: 1.5;
-    margin-bottom: 32px;
-  }
-
-  /* Visually hidden labels (kept for screen readers) */
   .sr-only {
     position: absolute;
-    width: 1px; height: 1px;
-    padding: 0; margin: -1px;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
   }
 
-  .lead-form { display: flex; flex-direction: column; gap: 14px; }
-  .form-intro {
-    font-family: 'Saans', 'Inter', 'Helvetica Neue', sans-serif;
+  .value-section {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 42px 48px 116px;
+    display: grid;
+    grid-template-columns: minmax(280px, 430px) 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .scorecard-visual {
+    width: 100%;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .scorecard-visual img {
+    display: block;
+    width: min(100%, 457px);
+    height: auto;
+  }
+
+  .value-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .value-eyebrow {
+    align-self: flex-start;
+    margin-left: 0;
+  }
+
+  .value-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .value-card {
+    min-height: 300px;
+    padding: 28px;
+    background: var(--white);
+    border: 1px solid var(--border);
+  }
+
+  .value-num {
+    display: block;
+    color: var(--green-500);
+    font-family: 'Serrif', Georgia, serif;
+    font-size: 52px;
+    line-height: 1;
+  }
+
+  .value-card strong {
+    display: block;
+    margin-top: 28px;
+    color: var(--green-900);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.22;
+  }
+
+  .value-card p {
+    margin-top: 24px;
+    color: var(--green-700);
     font-size: 16px;
     line-height: 1.5;
-    color: #01200d;
-    margin: 0 0 4px;
   }
-  .form-field { display: flex; flex-direction: column; }
-  .form-field input,
-  .form-field select {
-    width: 100%;
-    padding: 18px 20px;
-    border: 1px solid #d4e8da;
-    border-radius: 0;
-    background: var(--white);
-    font-family: inherit;
-    font-size: 16px;
-    color: #002910;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  .proof-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px 120px;
   }
-  .form-field input::placeholder { color: #6B7269; }
-  .form-field select { color: #6B7269; }
-  .form-field select.has-value { color: var(--near-black); }
-  .form-field select option { color: var(--near-black); }
-  .form-field select option[value=""] { color: #6B7269; }
-  .form-field input:focus,
-  .form-field select:focus {
-    outline: none;
-    border-color: #057a28;
-    box-shadow: 0 0 0 3px rgba(0, 255, 100, 0.2);
-  }
-  .form-field select {
-    appearance: none;
-    -webkit-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23002910' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 20px center;
-    padding-right: 44px;
-  }
-  .form-submit { margin-top: 16px; width: 100%; }
-  .form-fine-print {
-    font-size: 13px;
-    color: #5A6157;
-    margin-top: 12px;
+
+  .section-header {
+    margin-bottom: 52px;
     text-align: center;
   }
-  .form-success {
-    text-align: center;
-    padding: 20px 0;
-    color: #002910;
+
+  .section-title {
+    max-width: 880px;
+    margin: 0 auto;
+    color: var(--green-ink);
+    font-family: 'Serrif', Georgia, serif;
+    font-size: 58px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
   }
-  .form-success h3 {
+
+  .section-meta {
+    display: block;
+    margin-top: 20px;
+    color: var(--text-secondary);
+    font-family: 'Saans Mono', 'DM Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .proof-section .section-header {
+    align-items: center;
+    text-align: center;
+  }
+
+  .proof-section .section-title { max-width: 880px; }
+
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .proof-card:nth-child(1) { grid-column: 1 / span 2; }
+  .proof-card:nth-child(2) { grid-column: 3 / span 2; }
+  .proof-card:nth-child(3) { grid-column: 5 / span 2; }
+  .proof-card:nth-child(4) { grid-column: 2 / span 2; }
+  .proof-card:nth-child(5) { grid-column: 4 / span 2; }
+
+  .proof-card {
+    min-height: 460px;
+    padding: 40px 44px 36px;
+    display: flex;
+    flex-direction: column;
+    color: var(--near-black);
+    text-decoration: none;
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.2s ease;
+  }
+
+  .proof-card:hover { filter: brightness(0.93); }
+  .proof-card:hover .proof-link { background: #CCFFE0; }
+  .proof-card-mint { background: #B6F1D4; }
+  .proof-card-blue { background: #D6EEEF; }
+  .proof-card-yellow { background: #ECF36C; }
+  .proof-card-pink { background: #F7DDDD; }
+  .proof-card-green { background: #7FF09E; }
+
+  .proof-metric {
+    margin-bottom: 20px;
+    color: var(--near-black);
+    font-family: 'Serrif', Georgia, serif;
+    font-size: 96px;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+  }
+
+  .proof-label {
+    margin-bottom: auto;
+    color: var(--near-black);
     font-size: 28px;
-    color: #002910;
-    margin-bottom: 12px;
-  }
-  .form-success p { color: #01200d; font-size: 16px; }
-
-  @media (max-width: 900px) {
-    .form-section { padding: 24px 20px 60px; }
-    .form-section-inner { grid-template-columns: 1fr; gap: 40px; }
-    .form-card { position: static; padding: 28px; margin-top: 0; }
-    .form-card h1 { font-size: 28px; }
-    .report-book { max-width: 320px; transform: none; margin-top: 0; }
-    .report-book::before { display: none; }
-    .value-title { font-size: 26px; }
-    .value-points { padding: 0 20px; margin-top: 40px; }
-    .value-list { grid-template-columns: 1fr; gap: 16px; }
-    .value-list li { padding: 24px; }
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
   }
 
-  @media (max-width: 900px) {
-    .hero-account { font-size: 44px; }
+  .proof-footer {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 24px;
+  }
+
+  .proof-brand {
+    display: inline-flex;
+    align-items: center;
+    height: 56px;
+    max-width: 240px;
+  }
+
+  .proof-brand img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 240px;
+    max-height: 56px;
+    object-fit: contain;
+    object-position: left bottom;
+    filter: brightness(0);
+  }
+
+  .proof-brand .fallback-logo {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .proof-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 22px;
+    background: var(--pale);
+    color: var(--near-black);
+    font-size: 18px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background 0.18s ease;
+  }
+
+  .site-footer {
+    background: #000000;
+    color: #EEF9F3;
+    padding: 72px 48px 40px;
+  }
+
+  .site-footer-inner {
+    max-width: 1344px;
+    margin: 0 auto;
+  }
+
+  .site-footer a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .site-footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    padding-bottom: 56px;
+  }
+
+  .site-footer-feature-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 36px;
+  }
+
+  .site-footer-feature-links a {
+    color: #DDEEDD;
+    font-size: 22px;
+    font-weight: 500;
+    transition: opacity 0.15s ease;
+  }
+
+  .site-footer-feature-links a:hover,
+  .site-footer-menu a:hover,
+  .site-footer-legal a:hover,
+  .site-footer-social a:hover { opacity: 0.7; }
+
+  .site-footer-menu {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 28px;
+    padding-bottom: 52px;
+  }
+
+  .site-footer-group h3 {
+    margin-bottom: 18px;
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .site-footer-group a {
+    display: block;
+    margin-top: 11px;
+    color: #DDEEDD;
+    font-size: 15px;
+    line-height: 1.35;
+    opacity: 0.88;
+    transition: opacity 0.15s ease;
+  }
+
+  .site-footer-social-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-bottom: 48px;
+  }
+
+  .site-footer-social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(238, 249, 243, 0.28);
+    border-radius: 999px;
+    color: #EEF9F3;
+    font-size: 12px;
+    font-weight: 700;
+    transition: opacity 0.15s ease, border-color 0.15s ease;
+  }
+
+  .site-footer-social svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: currentColor;
+  }
+
+  .site-footer-wordmark {
+    display: block;
+    width: 100%;
+    aspect-ratio: 784 / 252;
+    background: #EEF9F3;
+    -webkit-mask: url('assets/airops-wordmark.svg') center / contain no-repeat;
+    mask: url('assets/airops-wordmark.svg') center / contain no-repeat;
+  }
+
+  .site-footer-legal {
+    display: flex;
+    justify-content: flex-end;
+    gap: 36px;
+    padding-top: 32px;
+    color: var(--bright);
+    font-family: 'Saans Mono', 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 1000px) {
+    .header { padding: 0 20px; top: 20px; }
+    .hero { padding: 92px 20px 56px; min-height: auto; }
+    .hero h1 { font-size: 56px; }
+    .hero-subtitle { font-size: 18px; }
+    .value-section {
+      grid-template-columns: 1fr;
+      padding: 34px 20px 80px;
+    }
+    .scorecard-visual { max-width: 500px; margin: 0 auto; }
+    .value-grid { grid-template-columns: 1fr; }
+    .proof-section { padding: 0 20px 80px; }
+    .proof-grid { grid-template-columns: 1fr; }
+    .proof-card,
+    .proof-card:nth-child(n) { grid-column: auto; min-height: 360px; }
+    .section-title { font-size: 44px; }
+    .site-footer { padding: 52px 20px 36px; }
+    .site-footer-top { align-items: flex-start; flex-direction: column; }
+    .site-footer-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .site-footer-legal { justify-content: flex-start; gap: 28px; flex-wrap: wrap; }
+  }
+
+  @media (max-width: 560px) {
+    .header-inner { height: 58px; padding: 0 9px 0 18px; }
+    .logo img { width: 86px; }
+    .header .btn { min-height: 40px; padding: 0 16px; font-size: 12px; }
+    .hero h1 { margin-top: 36px; font-size: 42px; }
+    .eyebrow { min-height: 38px; font-size: 11px; padding: 8px 14px; }
+    .hero-form-wrap { margin-top: 32px; }
+    .form-intro { font-size: 16px; }
+    .scorecard-visual { max-width: 330px; }
+    .site-footer-menu { grid-template-columns: 1fr; }
+    .proof-metric { font-size: 74px; }
+    .proof-label { font-size: 23px; }
   }
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8L68B2M"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
-<!-- HEADER -->
-<header class="header">
-  <div class="header-inner">
-    <a href="https://www.airops.com" class="logo"><img src="assets/airops-wordmark.svg" alt="AirOps"></a>
-    <div class="header-actions">
-      <a href="#request-form" class="btn btn-primary" style="padding: 12px 24px; font-size: 14px;">Request scorecard &rarr;</a>
+<!-- Meta Pixel (noscript) -->
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1315475906231394&ev=PageView&noscript=1" alt="" /></noscript>
+<!-- End Meta Pixel (noscript) -->
+
+<main class="page">
+  <header class="header">
+    <div class="header-inner">
+      <a href="https://www.airops.com" class="logo" aria-label="AirOps">
+        <img src="assets/airops-wordmark.svg" alt="AirOps">
+      </a>
+      <a href="#request-form" class="btn">Request scorecard -></a>
     </div>
-  </div>
-</header>
+  </header>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-blob hero-blob-1"></div>
-  <div class="hero-blob hero-blob-2"></div>
-  <div class="hero-blob hero-blob-3"></div>
-  <div class="hero-blob hero-blob-4"></div>
-  <div class="hero-content">
-    <span class="pill pill-outline" style="margin-bottom: 24px;">360 AEO Strategy Scorecard</span>
-    <h1 class="hero-account">See where your brand shows up in AI search, and get the 90-day plan to fix the gaps.</h1>
-    <p class="hero-subtitle">A custom AEO audit across ChatGPT, Gemini, and Perplexity, plus a prioritized roadmap built for your brand. Delivered in about 40 minutes, because real analysis takes longer than a 60-second scan.</p>
-  </div>
-</section>
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <span class="eyebrow">360 AEO Scorecard</span>
+      <h1>See your AI search gaps.<br>Get the plan to close them.</h1>
+      <p class="hero-subtitle">A full AEO audit across ChatGPT, Gemini, and Perplexity, plus a 90-day action plan. Delivered within 40 minutes (real analysis takes time).</p>
 
-<!-- LEAD FORM -->
-<section class="form-section" id="request-form">
-  <div class="form-section-inner">
-
-    <!-- LEFT: Report visual -->
-    <div class="form-visual-col">
-      <div class="report-book" aria-label="360 AEO Scorecard report cover">
-        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
-          <rect x="14" y="22" width="372" height="470" rx="6" fill="#001408"/>
-          <rect x="6" y="10" width="380" height="478" rx="6" fill="#00250e"/>
-          <rect x="6" y="10" width="14" height="478" rx="6" fill="#000d05"/>
-          <line x1="20" y1="10" x2="20" y2="488" stroke="#057a28" stroke-width="1"/>
-
-          <text x="46" y="56" fill="#c0ffd2" font-family="'Saans Mono', 'DM Mono', monospace" font-size="10" letter-spacing="2">AIROPS  ·  REPORT</text>
-
-          <text x="46" y="120" fill="#f8fffa" font-family="'Serrif', Georgia, serif" font-size="40" letter-spacing="-1">360&#176;</text>
-          <text x="46" y="158" fill="#f8fffa" font-family="'Serrif', Georgia, serif" font-size="28" letter-spacing="-0.5">AEO Strategy</text>
-          <text x="46" y="190" fill="#f8fffa" font-family="'Serrif', Georgia, serif" font-size="28" letter-spacing="-0.5">Scorecard</text>
-
-          <line x1="46" y1="220" x2="354" y2="220" stroke="#057a28" stroke-width="1"/>
-
-          <g transform="translate(200, 320)">
-            <polygon points="0,-78 67,-39 67,39 0,78 -67,39 -67,-39" fill="none" stroke="#057a28" stroke-width="1"/>
-            <polygon points="0,-58 50,-29 50,29 0,58 -50,29 -50,-29" fill="none" stroke="#057a28" stroke-width="1"/>
-            <polygon points="0,-38 33,-19 33,19 0,38 -33,19 -33,-19" fill="none" stroke="#057a28" stroke-width="1"/>
-            <line x1="0" y1="-78" x2="0" y2="78" stroke="#057a28" stroke-width="0.5"/>
-            <line x1="-67" y1="-39" x2="67" y2="39" stroke="#057a28" stroke-width="0.5"/>
-            <line x1="-67" y1="39" x2="67" y2="-39" stroke="#057a28" stroke-width="0.5"/>
-            <polygon points="0,-68 55,-31 60,35 0,62 -58,33 -55,-32" fill="rgba(192,255,210,0.12)" stroke="#c0ffd2" stroke-width="1" stroke-dasharray="3 3"/>
-            <polygon points="0,-44 40,-22 58,33 0,48 -45,27 -40,-23" fill="rgba(0,255,100,0.28)" stroke="#00ff64" stroke-width="1.5"/>
-            <circle cx="0" cy="-44" r="3" fill="#00ff64"/>
-            <circle cx="40" cy="-22" r="3" fill="#00ff64"/>
-            <circle cx="58" cy="33" r="3" fill="#00ff64"/>
-            <circle cx="0" cy="48" r="3" fill="#00ff64"/>
-            <circle cx="-45" cy="27" r="3" fill="#00ff64"/>
-            <circle cx="-40" cy="-23" r="3" fill="#00ff64"/>
-          </g>
-
-          <text x="46" y="450" fill="#a5aab6" font-family="'Saans Mono', 'DM Mono', monospace" font-size="9" letter-spacing="1.5">PREPARED FOR</text>
-          <text x="46" y="470" fill="#f8fffa" font-family="'Serrif', Georgia, serif" font-size="16">[ Your brand ]</text>
-
-          <rect x="300" y="448" width="54" height="22" rx="3" fill="#00ff64"/>
-          <text x="327" y="463" fill="#000d05" font-family="'Saans Mono', 'DM Mono', monospace" font-size="10" font-weight="600" letter-spacing="1" text-anchor="middle">2026</text>
-        </svg>
+      <div class="hero-form-wrap" id="request-form">
+        <form
+          class="lead-form"
+          id="lead-form"
+          data-hubspot-portal-id="21510907"
+          data-submit-endpoint="/api/lead-form"
+          data-local-submit-endpoint="https://scorecard.airops.com/api/lead-form"
+          data-thank-you-path="/thank-you/"
+          novalidate>
+          <p class="form-intro">Enter your work email to get your AEO scorecard and 90-day plan.</p>
+          <div class="form-field">
+            <label class="sr-only" for="email">Work email</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="Work Email*" required>
+          </div>
+          <button type="submit" class="btn form-submit">Get my scorecard -></button>
+          <p class="form-fine-print">Built on the proven playbook used by Chime, Carta, Rippling, Ramp, and Asana.</p>
+          <p class="form-error" role="alert"></p>
+        </form>
       </div>
     </div>
+  </section>
 
-    <!-- RIGHT: Email form -->
-    <div class="form-card">
-      <form class="lead-form" id="lead-form" novalidate>
-        <p class="form-intro">Enter your work email to get your AEO scorecard and 90-day plan.</p>
-        <div class="form-field">
-          <label class="sr-only" for="email">Work email (required)</label>
-          <input type="email" id="email" name="email" autocomplete="email" placeholder="Work Email*" required>
-        </div>
-        <button type="submit" class="btn btn-primary form-submit">Get my scorecard &rarr;</button>
-        <p class="form-fine-print">Built on the proven playbook used by Chime, Carta, Rippling, Ramp, and Asana.</p>
-      </form>
+  <section class="value-section" aria-labelledby="value-heading">
+    <figure class="scorecard-visual">
+      <img src="assets/scorecard-illo.svg" alt="360 AEO Scorecard preview">
+    </figure>
 
-      <div class="form-success" id="form-success" hidden>
-        <h3 class="serif">Thanks. Your scorecard is on its way.</h3>
-        <p>Our team will deliver your custom 360 AEO Scorecard within 5 business days. Keep an eye on your inbox.</p>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- BELOW: What you'll get (3-up horizontal) -->
-  <div class="value-points" id="what-you-get">
-    <span class="mono value-eyebrow">What you&rsquo;ll get</span>
-    <ul class="value-list">
-      <li>
-        <span class="value-num">1</span>
-        <div>
+    <div class="value-content">
+      <span class="eyebrow value-eyebrow" id="value-heading">What you'll get</span>
+      <div class="value-grid">
+        <article class="value-card">
+          <span class="value-num">1</span>
           <strong>Your AEO readiness score</strong>
           <p>A 7-pillar diagnostic across freshness, schema, entity signals, citation worthiness, and offsite presence. Benchmarked against your top 5 competitors.</p>
-        </div>
-      </li>
-      <li>
-        <span class="value-num">2</span>
-        <div>
+        </article>
+        <article class="value-card">
+          <span class="value-num">2</span>
           <strong>A prioritized 90-day playbook</strong>
           <p>The exact moves to win citations in ChatGPT, Perplexity, and Google AI Overviews, ordered by impact for your category.</p>
-        </div>
-      </li>
-      <li>
-        <span class="value-num">3</span>
-        <div>
+        </article>
+        <article class="value-card">
+          <span class="value-num">3</span>
           <strong>Competitive intelligence</strong>
-          <p>Where competitors are winning AI mentions, the listicles you&rsquo;re missing from, and the offsite signals you can pursue first.</p>
+          <p>Where competitors are winning AI mentions, the listicles you're missing from, and the offsite signals you can pursue first.</p>
+        </article>
+        <article class="value-card">
+          <span class="value-num">4</span>
+          <strong>Offsite signal roadmap</strong>
+          <p>The publishers, comparison pages, and third-party sources that can help AI engines cite your brand with more confidence.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof-section" id="proof">
+    <div class="section-header">
+      <h2 class="section-title">Join the teams winning AI Search with AirOps.</h2>
+      <span class="section-meta">Customer results &middot; last 12 months</span>
+    </div>
+
+    <div class="proof-grid">
+      <a class="proof-card proof-card-green" href="https://www.airops.com/blog/angi-customer-story" target="_blank" rel="noopener">
+        <div class="proof-metric">+79%</div>
+        <div class="proof-label">Higher conversion rate</div>
+        <div class="proof-footer">
+          <span class="proof-brand"><img src="https://cdn.brandfetch.io/domain/angi.com/w/600/h/180/fallback/transparent/type/logo?c=1ids_5G-Qg7zNH8A-tg" alt="Angi" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'fallback-logo',textContent:'Angi'}))"></span>
+          <span class="proof-link">Case study &rarr;</span>
         </div>
-      </li>
-    </ul>
-  </div>
-</section>
+      </a>
+      <a class="proof-card proof-card-pink" href="https://www.airops.com/blog/asana-quill-story" target="_blank" rel="noopener">
+        <div class="proof-metric">+71%</div>
+        <div class="proof-label">Increase in AI search citations</div>
+        <div class="proof-footer">
+          <span class="proof-brand"><img src="https://cdn.brandfetch.io/domain/asana.com/w/600/h/180/fallback/transparent/type/logo?c=1ids_5G-Qg7zNH8A-tg" alt="Asana" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'fallback-logo',textContent:'asana'}))"></span>
+          <span class="proof-link">Case study &rarr;</span>
+        </div>
+      </a>
+      <a class="proof-card proof-card-blue" href="https://www.airops.com/blog/chime-quill-story" target="_blank" rel="noopener">
+        <div class="proof-metric">3x</div>
+        <div class="proof-label">Increase in AI search citations</div>
+        <div class="proof-footer">
+          <span class="proof-brand"><img src="https://cdn.brandfetch.io/domain/chime.com/w/600/h/180/fallback/transparent/type/logo?c=1ids_5G-Qg7zNH8A-tg" alt="Chime" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'fallback-logo',textContent:'chime'}))"></span>
+          <span class="proof-link">Case study &rarr;</span>
+        </div>
+      </a>
+      <a class="proof-card proof-card-mint" href="https://www.airops.com/blog/webflow-case-study" target="_blank" rel="noopener">
+        <div class="proof-metric">+500%</div>
+        <div class="proof-label">AI-attributed signups</div>
+        <div class="proof-footer">
+          <span class="proof-brand"><img src="https://cdn.brandfetch.io/domain/webflow.com/w/600/h/180/fallback/transparent/type/logo?c=1ids_5G-Qg7zNH8A-tg" alt="Webflow" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'fallback-logo',textContent:'Webflow'}))"></span>
+          <span class="proof-link">Case study &rarr;</span>
+        </div>
+      </a>
+      <a class="proof-card proof-card-yellow" href="https://www.airops.com/blog/carta-case-study" target="_blank" rel="noopener">
+        <div class="proof-metric">7x</div>
+        <div class="proof-label">Increase in AI search citations</div>
+        <div class="proof-footer">
+          <span class="proof-brand"><img src="https://cdn.brandfetch.io/domain/carta.com/w/600/h/180/fallback/transparent/type/logo?c=1ids_5G-Qg7zNH8A-tg" alt="Carta" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'fallback-logo',textContent:'carta'}))"></span>
+          <span class="proof-link">Case study &rarr;</span>
+        </div>
+      </a>
+    </div>
+  </section>
+</main>
 
-<!-- PROOF / CASE STUDIES -->
-<section class="proof-section" id="proof">
-  <div class="section-header">
-    <h2 class="section-title">Join the teams winning AI Search with AirOps.</h2>
-    <span class="section-meta">Customer results · last 12 months</span>
-  </div>
-  <div class="proof-grid">
-    <a class="proof-card proof-card-green" href="https://www.airops.com/blog/angi-customer-story" target="_blank" rel="noopener">
-      <div class="proof-metric">+79%</div>
-      <div class="proof-label">Higher conversion rate</div>
-      <div class="proof-footer">
-        <span class="proof-brand"><img src="https://cdn.brandfetch.io/domain/angi.com/w/600/h/180/fallback/transparent/type/logo?c=1ids_5G-Qg7zNH8A-tg" alt="Angi" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Angi',style:'font-family:Saans,Inter,sans-serif;font-weight:700;font-size:32px'}))"></span>
-        <span class="proof-link">Case study &rarr;</span>
-      </div>
-    </a>
-    <a class="proof-card proof-card-pink" href="https://www.airops.com/blog/asana-quill-story" target="_blank" rel="noopener">
-      <div class="proof-metric">+71%</div>
-      <div class="proof-label">Increase in AI search citations</div>
-      <div class="proof-footer">
-        <span class="proof-brand"><img src="https://cdn.brandfetch.io/domain/asana.com/w/600/h/180/fallback/transparent/type/logo?c=1ids_5G-Qg7zNH8A-tg" alt="Asana" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'asana',style:'font-family:Saans,Inter,sans-serif;font-weight:700;font-size:32px'}))"></span>
-        <span class="proof-link">Case study &rarr;</span>
-      </div>
-    </a>
-    <a class="proof-card proof-card-blue" href="https://www.airops.com/blog/chime-quill-story" target="_blank" rel="noopener">
-      <div class="proof-metric">3x</div>
-      <div class="proof-label">Increase in AI search citations</div>
-      <div class="proof-footer">
-        <span class="proof-brand"><img src="https://cdn.brandfetch.io/domain/chime.com/w/600/h/180/fallback/transparent/type/logo?c=1ids_5G-Qg7zNH8A-tg" alt="Chime" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'chime',style:'font-family:Saans,Inter,sans-serif;font-weight:700;font-size:32px'}))"></span>
-        <span class="proof-link">Case study &rarr;</span>
-      </div>
-    </a>
-    <a class="proof-card proof-card-mint" href="https://www.airops.com/blog/webflow-case-study" target="_blank" rel="noopener">
-      <div class="proof-metric">+500%</div>
-      <div class="proof-label">AI-attributed signups</div>
-      <div class="proof-footer">
-        <span class="proof-brand"><img src="https://cdn.brandfetch.io/domain/webflow.com/w/600/h/180/fallback/transparent/type/logo?c=1ids_5G-Qg7zNH8A-tg" alt="Webflow" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Webflow',style:'font-family:Saans,Inter,sans-serif;font-weight:700;font-size:32px'}))"></span>
-        <span class="proof-link">Case study &rarr;</span>
-      </div>
-    </a>
-    <a class="proof-card proof-card-yellow" href="https://www.airops.com/blog/carta-case-study" target="_blank" rel="noopener">
-      <div class="proof-metric">7x</div>
-      <div class="proof-label">Increase in AI search citations</div>
-      <div class="proof-footer">
-        <span class="proof-brand"><img src="https://cdn.brandfetch.io/domain/carta.com/w/600/h/180/fallback/transparent/type/logo?c=1ids_5G-Qg7zNH8A-tg" alt="Carta" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'carta',style:'font-family:Saans,Inter,sans-serif;font-weight:700;font-size:32px'}))"></span>
-        <span class="proof-link">Case study &rarr;</span>
-      </div>
-    </a>
-  </div>
-</section>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-top">
+      <nav class="site-footer-feature-links" aria-label="Featured AirOps links">
+        <a href="https://www.airops.com/platform">Platform</a>
+        <a href="https://jobs.ashbyhq.com/airops" target="_blank" rel="noopener">Careers</a>
+        <a href="https://www.airops.com/blog">Resources</a>
+      </nav>
+      <a href="https://www.airops.com/book-a-call" class="btn" target="_blank" rel="noopener">Book a Demo</a>
+    </div>
 
+    <nav class="site-footer-menu" aria-label="AirOps footer">
+      <div class="site-footer-group">
+        <h3>Product</h3>
+        <a href="https://www.airops.com/platform">Platform</a>
+        <a href="https://www.airops.com/platform/quill">Quill</a>
+        <a href="https://www.airops.com/insights">Insights</a>
+        <a href="https://www.airops.com/action">Action</a>
+        <a href="https://www.airops.com/platform/grid">Grids</a>
+        <a href="https://www.airops.com/platform/workflows">Workflows</a>
+        <a href="https://www.airops.com/platform/brand-kit">Brand Kit</a>
+      </div>
+      <div class="site-footer-group">
+        <h3>Solutions</h3>
+        <a href="https://www.airops.com/solution/seo-content-teams">Content &amp; SEO Teams</a>
+        <a href="https://www.airops.com/solution/marketing-agency">Marketing Agencies</a>
+        <a href="https://www.airops.com/solution/content-refresh">Content Refresh</a>
+        <a href="https://www.airops.com/solution/offsite">Offsite</a>
+      </div>
+      <div class="site-footer-group">
+        <h3>General</h3>
+        <a href="https://www.airops.com/pricing">Pricing</a>
+        <a href="https://jobs.ashbyhq.com/airops" target="_blank" rel="noopener">Careers</a>
+        <a href="https://docs.airops.com/" target="_blank" rel="noopener">Documentation</a>
+        <a href="https://airops.getrewardful.com/signup" target="_blank" rel="noopener">Affiliate</a>
+      </div>
+      <div class="site-footer-group">
+        <h3>Resources</h3>
+        <a href="https://university.airops.com/">University</a>
+        <a href="https://www.airops.com/blog">Blog</a>
+        <a href="https://www.airops.com/report">AirOps Research</a>
+        <a href="https://www.airops.com/airops-answers">AirOps Answers</a>
+        <a href="https://www.airops.com/lp/search-playbook-marketers">AirOps AI Search Playbook</a>
+        <a href="https://www.airops.com/answer-engine-visibility">AEO Analysis</a>
+        <a href="https://www.airops.com/ai-search-hub">AI Search Hub</a>
+      </div>
+      <div class="site-footer-group">
+        <h3>Compare</h3>
+        <a href="https://www.airops.com/compare/airops-vs-claude">AirOps vs Claude</a>
+        <a href="https://www.airops.com/compare/airops-vs-chatgpt">AirOps vs ChatGPT</a>
+        <a href="https://www.airops.com/compare/airops-vs-profound">AirOps vs Profound</a>
+        <a href="https://www.airops.com/compare/airops-vs-scrunch">AirOps vs Scrunch</a>
+        <a href="https://www.airops.com/compare/airops-vs-conductor">AirOps vs Conductor</a>
+        <a href="https://www.airops.com/compare/airops-vs-semrush">AirOps vs Semrush</a>
+        <a href="https://www.airops.com/compare/airops-vs-ahrefs">AirOps vs Ahrefs</a>
+      </div>
+      <div class="site-footer-group">
+        <h3>Support</h3>
+        <a href="mailto:info@airops.com">Talk to Us</a>
+        <a href="https://join.slack.com/t/airopsbuilders/shared_invite/zt-3q5jzxzhy-96c_NHF2eXi5kCKYrGQIxw" target="_blank" rel="noopener">Community</a>
+        <a href="https://www.airops.com/job-board">AirOps Job Board</a>
+        <a href="https://www.airops.com/airops-experts">Experts</a>
+      </div>
+    </nav>
 
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-wordmark" role="img" aria-label="AirOps"></div>
-  <div class="footer-links">
-    <a href="https://www.airops.com/privacy-policy" target="_blank">Privacy Policy</a>
-    <a href="https://www.airops.com/terms" target="_blank">Terms</a>
-    <a href="mailto:info@airops.com">Contact</a>
+    <div class="site-footer-social-list" aria-label="AirOps social links">
+      <a class="site-footer-social" href="https://www.linkedin.com/company/airopshq/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path d="M23.705 0H1.89C0.845 0 0 0.825 0 1.845V23.75C0 24.77 0.845 25.6 1.89 25.6H23.705C24.75 25.6 25.6 24.77 25.6 23.755V1.845C25.6 0.825 24.75 0 23.705 0ZM7.595 21.815H3.795V9.595H7.595V21.815ZM5.695 7.93C4.475 7.93 3.49 6.945 3.49 5.73C3.49 4.515 4.475 3.53 5.695 3.53C6.91 3.53 7.895 4.515 7.895 5.73C7.895 6.94 6.91 7.93 5.695 7.93ZM21.815 21.815H18.02V15.875C18.02 14.46 17.995 12.635 16.045 12.635C14.07 12.635 13.77 14.18 13.77 15.775V21.815H9.98V9.595H13.62V11.265H13.67C14.175 10.305 15.415 9.29 17.26 9.29C21.105 9.29 21.815 11.82 21.815 15.11V21.815Z"/></svg>
+      </a>
+      <a class="site-footer-social" href="https://x.com/AirOpsHQ" target="_blank" rel="noopener" aria-label="X">
+        <svg viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path d="M19.55 2.031H23.148L15.287 11.016L24.535 23.243H17.294L11.622 15.827L5.132 23.243H1.532L9.94 13.632L1.068 2.031H8.494L13.62 8.809L19.55 2.031ZM18.287 21.089H20.281L7.41 4.071H5.27L18.287 21.089Z"/></svg>
+      </a>
+      <a class="site-footer-social" href="https://www.youtube.com/@airopshq" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path d="M25.345 7.68C25.345 7.68 25.095 5.915 24.325 5.14C23.35 4.12 22.26 4.115 21.76 4.055C18.18 3.795 12.805 3.795 12.805 3.795H12.795C12.795 3.795 7.42 3.795 3.84 4.055C3.34 4.115 2.25 4.12 1.275 5.14C0.505 5.915 0.26 7.68 0.26 7.68C0.26 7.68 0 9.755 0 11.825V13.765C0 15.835 0.255 17.91 0.255 17.91C0.255 17.91 0.505 19.675 1.27 20.45C2.245 21.47 3.525 21.435 4.095 21.545C6.145 21.74 12.8 21.8 12.8 21.8C12.8 21.8 18.18 21.79 21.76 21.535C22.26 21.475 23.35 21.47 24.325 20.45C25.095 19.675 25.345 17.91 25.345 17.91C25.345 17.91 25.6 15.84 25.6 13.765V11.825C25.6 9.755 25.345 7.68 25.345 7.68ZM10.155 16.12V8.925L17.07 12.535L10.155 16.12Z"/></svg>
+      </a>
+      <a class="site-footer-social" href="https://www.instagram.com/airops_hq/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.001 9C10.344 9 9.001 10.343 9.001 12C9.001 13.657 10.344 15 12.001 15C13.658 15 15.001 13.657 15.001 12C15.001 10.343 13.658 9 12.001 9ZM12.001 7C14.761 7 17.001 9.237 17.001 12C17.001 14.76 14.764 17 12.001 17C9.241 17 7.001 14.763 7.001 12C7.001 9.24 9.238 7 12.001 7ZM18.501 6.749C18.501 7.439 17.94 7.999 17.251 7.999C16.561 7.999 16.001 7.438 16.001 6.749C16.001 6.06 16.562 5.5 17.251 5.5C17.939 5.499 18.501 6.06 18.501 6.749ZM12.001 4C9.527 4 9.123 4.007 7.972 4.058C7.188 4.095 6.663 4.2 6.174 4.39C5.74 4.558 5.427 4.759 5.094 5.093C4.759 5.427 4.558 5.74 4.39 6.174C4.2 6.663 4.095 7.188 4.059 7.971C4.007 9.075 4.001 9.461 4.001 12C4.001 14.475 4.008 14.878 4.059 16.029C4.096 16.812 4.201 17.339 4.39 17.826C4.559 18.261 4.761 18.574 5.092 18.906C5.429 19.242 5.742 19.443 6.172 19.609C6.666 19.801 7.191 19.906 7.972 19.942C9.076 19.994 9.462 20 12.001 20C14.475 20 14.879 19.993 16.03 19.942C16.812 19.905 17.339 19.8 17.827 19.611C18.26 19.442 18.575 19.24 18.907 18.908C19.244 18.572 19.444 18.259 19.611 17.828C19.801 17.336 19.907 16.81 19.943 16.029C19.995 14.925 20.001 14.539 20.001 12C20.001 9.526 19.994 9.122 19.943 7.971C19.906 7.189 19.8 6.661 19.611 6.173C19.443 5.74 19.242 5.426 18.908 5.093C18.573 4.757 18.262 4.557 17.827 4.389C17.338 4.2 16.812 4.094 16.03 4.058C14.926 4.006 14.54 4 12.001 4ZM12.001 2C14.718 2 15.057 2.01 16.124 2.06C17.188 2.109 17.914 2.278 18.551 2.525C19.21 2.779 19.767 3.123 20.323 3.678C20.878 4.234 21.221 4.793 21.476 5.45C21.723 6.087 21.891 6.813 21.941 7.878C21.989 8.944 22.001 9.283 22.001 12C22.001 14.717 21.991 15.056 21.941 16.123C21.892 17.187 21.723 17.912 21.476 18.55C21.222 19.209 20.878 19.766 20.323 20.322C19.767 20.877 19.208 21.22 18.551 21.475C17.914 21.722 17.188 21.89 16.124 21.94C15.057 21.988 14.718 22 12.001 22C9.284 22 8.945 21.99 7.878 21.94C6.814 21.891 6.089 21.722 5.451 21.475C4.793 21.221 4.235 20.877 3.679 20.322C3.123 19.766 2.781 19.207 2.526 18.55C2.278 17.912 2.111 17.187 2.061 16.123C2.013 15.056 2.001 14.717 2.001 12C2.001 9.283 2.011 8.944 2.061 7.878C2.11 6.812 2.278 6.088 2.526 5.45C2.78 4.792 3.123 4.234 3.679 3.678C4.235 3.123 4.793 2.78 5.451 2.525C6.088 2.278 6.813 2.11 7.878 2.06C8.945 2.013 9.284 2 12.001 2Z"/></svg>
+      </a>
+      <a class="site-footer-social" href="https://www.facebook.com/people/AirOps/61587577441617/" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.001 2C6.478 2 2.001 6.477 2.001 12C2.001 16.991 5.658 21.128 10.439 21.878V14.891H7.899V12H10.439V9.797C10.439 7.291 11.931 5.906 14.216 5.906C15.31 5.906 16.454 6.102 16.454 6.102V8.562H15.193C13.951 8.562 13.564 9.333 13.564 10.124V12H16.337L15.894 14.891H13.564V21.878C18.344 21.128 22.001 16.991 22.001 12C22.001 6.477 17.524 2 12.001 2Z"/></svg>
+      </a>
+    </div>
+
+    <div class="site-footer-wordmark" role="img" aria-label="AirOps"></div>
+    <div class="site-footer-legal">
+      <a href="https://www.airops.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
+      <a href="https://www.airops.com/terms" target="_blank" rel="noopener">Terms</a>
+      <a href="mailto:info@airops.com">Contact</a>
+    </div>
   </div>
 </footer>
 
 <script>
   (function () {
     const form = document.getElementById('lead-form');
-    const success = document.getElementById('form-success');
-    if (!form || !success) return;
+    if (!form) return;
 
-    // Color dropdowns black once a real option is picked
-    form.querySelectorAll('select').forEach(function (sel) {
-      sel.addEventListener('change', function () {
-        sel.classList.toggle('has-value', !!sel.value);
-      });
-    });
+    const submitButton = form.querySelector('button[type="submit"]');
+    const errorBanner = form.querySelector('.form-error');
+    const originalButtonHtml = submitButton ? submitButton.innerHTML : '';
+    const localHosts = new Set(['localhost', '127.0.0.1', '::1']);
 
-    form.addEventListener('submit', function (e) {
+    function showError(message) {
+      if (!errorBanner) return;
+      errorBanner.textContent = message;
+      errorBanner.style.display = 'block';
+    }
+
+    function clearError() {
+      if (!errorBanner) return;
+      errorBanner.textContent = '';
+      errorBanner.style.display = 'none';
+    }
+
+    function getSubmitEndpoint() {
+      const configured = form.dataset.submitEndpoint || '/api/lead-form';
+      const localConfigured = form.dataset.localSubmitEndpoint || configured;
+      const isLocal = localHosts.has(window.location.hostname) || window.location.protocol === 'file:';
+      return isLocal ? localConfigured : configured;
+    }
+
+    function getThankYouUrl() {
+      const configured = form.dataset.thankYouPath || '/thank-you/';
+      if (window.location.protocol === 'file:') return 'https://scorecard.airops.com' + configured;
+      return configured;
+    }
+
+    form.addEventListener('submit', async function (e) {
       e.preventDefault();
+      clearError();
+
       if (!form.checkValidity()) {
         form.reportValidity();
         return;
       }
-      form.hidden = true;
-      success.hidden = false;
-      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      const emailInput = form.querySelector('input[type="email"]');
+      const email = emailInput ? emailInput.value.trim() : '';
+
+      if (!email) {
+        showError('Enter your work email to continue.');
+        return;
+      }
+
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.innerHTML = 'Submitting...';
+      }
+
+      try {
+        const response = await fetch(getSubmitEndpoint(), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email })
+        });
+        const payload = await response.json().catch(function () { return {}; });
+
+        if (response.ok) {
+          window.location.assign(getThankYouUrl());
+          return;
+        }
+
+        const friendly = payload && payload.message
+          ? payload.message
+          : (payload && payload.error === 'freemail_blocked'
+              ? "Looks like that's a personal email. Use your work email so we can pull your company's scorecard."
+              : 'Something went wrong submitting that. Try again in a moment.');
+        showError(friendly);
+      } catch (err) {
+        showError('Network error. Check your connection and try again.');
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.innerHTML = originalButtonHtml;
+        }
+      }
     });
   })();
 
-  // Count-up animation for proof-card metrics on hover
   (function () {
     const cards = document.querySelectorAll('.proof-card');
     if (!cards.length) return;
@@ -1805,8 +996,8 @@
       const prefix = match[1];
       const target = parseFloat(match[2]);
       const suffix = match[3];
-
       let frame;
+
       card.addEventListener('mouseenter', () => {
         if (frame) cancelAnimationFrame(frame);
         const start = performance.now();
@@ -1826,6 +1017,5 @@
     });
   })();
 </script>
-
 </body>
 </html>
