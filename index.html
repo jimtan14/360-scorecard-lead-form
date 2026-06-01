@@ -709,7 +709,7 @@ src="https://www.facebook.com/tr?id=1315475906231394&ev=PageView&noscript=1" alt
           data-hubspot-portal-id="21510907"
           data-submit-endpoint="/api/lead-form"
           data-local-submit-endpoint="https://scorecard.airops.com/api/lead-form"
-          data-thank-you-path="/thank-you/"
+          data-thank-you-path="https://scorecard.airops.com/thank-you"
           novalidate>
           <p class="form-intro">Enter your work email to get your AEO scorecard and 90-day plan.</p>
           <div class="form-field">
@@ -930,6 +930,7 @@ src="https://www.facebook.com/tr?id=1315475906231394&ev=PageView&noscript=1" alt
 
     function getThankYouUrl() {
       const configured = form.dataset.thankYouPath || '/thank-you/';
+      if (/^https?:\/\//.test(configured)) return configured;
       if (window.location.protocol === 'file:') return 'https://scorecard.airops.com' + configured;
       return configured;
     }
